@@ -12,7 +12,7 @@
 
 ### Setup additional libraries
 
-- Install `sudo`, `avahi-daemon` and `ufw`
+- Install `sudo`, `avahi-daemon`, `ufw` and `systemd-resolved`
   ```bash
   su
   apt-get install sudo ufw avahi-daemon systemd-resolved
@@ -28,13 +28,6 @@
   su
   sudo adduser USERNAME sudo
   sudo usermod -a -G sudo USERNAME
-  ```
-- Allow ssh to pass through the firewall
-  ```bash
-  sudo ufw allow ssh
-  sudo ufw allow http
-  sudo ufw allow https
-  sudo ufw enable
   ```
 - The `avahi-daemon` does not require further config, this service will allow the discovery of the server inside the LAN using the specified HOSTNAME
 - If everything goes well you can now connect to the server from other systems in the same network (If those systems use Windows 7 or older maybe they need [bonjour](https://support.apple.com/es-us/106380))
