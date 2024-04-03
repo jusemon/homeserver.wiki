@@ -26,6 +26,8 @@
 - Allow ssh to pass through the firewall
   ```bash
   sudo ufw allow ssh
+  sudo ufw allow http
+  sudo ufw allow https
   sudo ufw enable
   ```
 - The `avahi-daemon` does not require further config, this service will allow the discovery of the server inside the LAN using the specified HOSTNAME
