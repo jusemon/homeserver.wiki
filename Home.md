@@ -8,11 +8,11 @@ The main things I wanted to do with my setup were:
 * Provide my PaaS Server with clients real IPs and 
 * Use a domain with subdomains to redirect traffic to the appropiated services in my PaaS
 
-I use the next VPS
-1. [Oracle Cloud](https://www.oracle.com/cloud/) - The cheapest is free (as of Apr 2023)
+[Configuring Homeserver with Docker, Dokku and Shokku](Configuring-Homeserver])
+
+[Oracle Cloud](https://www.oracle.com/cloud/) - The cheapest is free (as of Apr 2023)
    * [Creating the VM](Oracle-Cloud-(Creating))
    * [Opening up Oracle Cloud Ports](Oracle-Cloud--(Opening-Up-Ports))
    * [Installing Wireguard](Oracle-Cloud-(Automatic-Installer-Script))
    * [Updating Wireguard](Oracle-Cloud--(Updating-Configuration-w-Script))
 
-Select "Creating the VM" above for the VPS you would like to use and follow the guide.
