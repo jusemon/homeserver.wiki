@@ -15,7 +15,13 @@
 - Install `sudo`, `avahi-daemon` and `ufw`
   ```bash
   su
-  apt-get install sudo ufw avahi-daemon
+  apt-get install sudo ufw avahi-daemon systemd-resolved
+  ```
+- Setup DNS updating /etc/systemd/resolved.conf
+  ```config
+  [Resolve]
+  DNS=8.8.8.8
+  FallbackDNS=8.8.4.4
   ```
 - Add the user to the list of sudoers
   ```bash
