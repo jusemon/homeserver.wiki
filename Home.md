@@ -8,7 +8,7 @@ The main things I wanted to do with my setup were:
 * Provide my PaaS Server with clients real IPs and 
 * Use a domain with subdomains to redirect traffic to the appropiated services in my PaaS
 
-[Configuring Homeserver with Docker, Dokku and Shokku](Configuring-Homeserver])
+[Configuring Homeserver with Docker, Dokku and Shokku](Configuring-Homeserver)
 
 [Oracle Cloud](https://www.oracle.com/cloud/) - The cheapest is free (as of Apr 2023)
    * [Creating the VM](Oracle-Cloud-(Creating))
