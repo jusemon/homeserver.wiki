@@ -14,6 +14,4 @@ Oracle Cloud blocks most traffic into your VM by default.  In order for traffic 
 [![Open ports](https://github.com/mochman/Bypass_CGNAT/raw/main/Oracle%20Cloud/images/firewall_05_circ.png)](https://github.com/mochman/Bypass_CGNAT/raw/main/Oracle%20Cloud/images/firewall_05_circ.png)
 
 You have opened up the ports from the Oracle Cloud side.
-## Continue with either
-   * [Automatic Installer](Oracle-Cloud-(Automatic-Installer-Script))
-   * [Manual Install](Oracle-Cloud-(Manual-Installation))
+[Automatic Installer](Oracle-Cloud-(Automatic-Installer-Script))
