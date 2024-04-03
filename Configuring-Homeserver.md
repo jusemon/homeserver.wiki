@@ -90,8 +90,7 @@ The next commands should be run in the client machine:
   ssh USERNAME@HOSTNAME.local
   ```
 
-## Setting up Docker, Dokku and Shokku
-
+## Setting up Docker
 ### Install Docker
 - Add Docker's official GPG key:
   ```bash
@@ -116,35 +115,4 @@ The next commands should be run in the client machine:
 - Test it with hello-world image
   ```bash
   sudo docker run hello-world
-  ```
-### Install and configure Dokku
-- Install dokku
-  ```bash
-  wget https://dokku.com/install/v0.34.2/bootstrap.sh -O dokku-bootstrap.sh
-  sudo DOKKU_TAG=v0.34.2 bash dokku-bootstrap.sh
-  ```
-- Configure ssh
-  ```bash
-  cat ~/.ssh/authorized_keys | sudo dokku ssh-keys:add admin
-  ```
-- Configure domain if you have one
-  ```bash
-  dokku domains:set-global DOMAIN.COM
-  ```
-- Else, configure the public IP of your server (we can do it later after getting a public ip from OCI)
-  ```bash
-  dokku domains:set-global 10.0.0.2
-  ```
-- Configure let's encrypt
-  ```bash
-  sudo dokku plugin:install https://github.com/dokku/dokku-letsencrypt.git
-  dokku letsencrypt:set --global email your_email@domain.com
-  dokku letsencrypt:cron-job --add
-  ```
-### Install and configure Shokku (Web UI for Dokku)
-- Just run
-  ```bash
-  wget "https://shokku.dev/bootstrap.sh" -O shokku-bootstrap.sh
-  export SHOKKU_LETSENCRYPT_EMAIL="your_email@domain.com"
-  sudo bash shokku-bootstrap.sh
   ```
