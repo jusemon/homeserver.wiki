@@ -16,7 +16,7 @@ sudo ufw default deny incoming
 sudo ufw enable
 ```
 
-On your Local Server, if you have ufw enabled, make sure you open up the same ports as you have on your VPS.  Also be sure to run ```sudo default allow routed```.  If ufw is disabled/not installed, then you don't need to worry.
+On your Local Server, if you have ufw enabled, make sure you open up the same ports as you have on your VPS.  Also be sure to run ```sudo ufw allow routed```.  If ufw is disabled/not installed, then you don't need to worry.
 
 I recommend installing fail2ban on both your Local Server and your VPS.  The VPS fail2ban will handle your ssh and the one on the local server can handle the others.  That's why I set it up so that all the Original IP addresses are sent through the VPN, so I can still block them.
 
