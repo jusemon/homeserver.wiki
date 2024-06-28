@@ -1,6 +1,6 @@
 * [Home](Home)
 * [Configuring Homeserver](Configuring-Homeserver)
-* [Configuring Homeserver - Extras](Configuring-Homeserver-Extras)
+* [Configuring Homeserver - Extras](Configuring-Homeserver---Extras)
 * Configuring VPS
   1. [Creating the VM](Oracle-Cloud-(Creating))
   2. [Opening up Oracle Cloud Ports](Oracle-Cloud--(Opening-Up-Ports))
