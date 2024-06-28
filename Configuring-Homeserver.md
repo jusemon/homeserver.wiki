@@ -26,8 +26,8 @@
 - Add the user to the list of sudoers
   ```bash
   su
-  sudo adduser USERNAME sudo
-  sudo usermod -a -G sudo USERNAME
+  sudo adduser $USER sudo
+  sudo usermod -a -G sudo $USER
   ```
 - The `avahi-daemon` does not require further config, this service will allow the discovery of the server inside the LAN using the specified HOSTNAME
 - If everything goes well you can now connect to the server from other systems in the same network (If those systems use Windows 7 or older maybe they need [bonjour](https://support.apple.com/es-us/106380))
@@ -111,7 +111,13 @@ The next commands should be run in the client machine:
   ```bash
   sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
   ```
+- Add current user to docker group
+  ```bash
+  sudo groupadd docker
+  sudo usermod -aG docker $USER
+  newgrp docker
+  ```
 - Test it with hello-world image
   ```bash
-  sudo docker run hello-world
+  docker run hello-world
   ```
