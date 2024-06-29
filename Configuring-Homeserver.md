@@ -125,3 +125,9 @@ The next commands should be run in the client machine:
   ```bash
   sudo reboot
   ```
+### Update Network Manager (Optional, do it if facing internet disconnections after starting docker see [issue](https://unix.stackexchange.com/a/648239))
+- Add the next configuration to `/etc/NetworkManager/NetworkManager.conf`
+  ```
+  [keyfile]
+  unmanaged-devices=interface-name:veth*
+  ```
