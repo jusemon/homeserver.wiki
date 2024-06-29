@@ -1,9 +1,34 @@
 # Configuring Homeserver ‐ Extras
-## MariaDB/MySQL User Setup
-
+## Composes Setup
 ### First Steps
 
-We need to install MariaDB or MySQL using docker, for this example, we will use the former:
+First, let's create a network to connect all our containers
+
+```bash
+docker network create default-network
+```
+
+Then, create a folder named composes in the user's home folder
+```bash
+mkdir ~/composes
+cd ~/composes
+```
+
+From here, all the next yaml files should be created inside the composes folder
+
+### Setting up secrets 
+If we would like to save the composes files in a git repository, we should'nt be writting secrets directly in our yaml files, so we will need to write the secrets somewhere else:
+```
+mkdir .secrets
+```
+Now we could create secret files, example:
+```
+echo "my super secret password" > .secrets/SECRET_1
+```
+
+## MariaDB/MySQL User
+### Setting up yaml
+Create `db.yml` inside composes with the following content, don't forget to change `DB_USER` by your own default user:
 
 ```yaml
 name: db
@@ -29,7 +54,7 @@ services:
       - MYSQL_ROOT_PASSWORD
       - MYSQL_USER_PASSWORD
     environment:
-      MARIADB_USER: jusemon
+      MARIADB_USER: DB_USER
       MARIADB_ROOT_PASSWORD_FILE: /run/secrets/MYSQL_ROOT_PASSWORD
       MARIADB_PASSWORD_FILE: /run/secrets/MYSQL_USER_PASSWORD
 
@@ -37,6 +62,14 @@ networks:
   default:
     external: true
     name: avalancha
+```
+### Setting up secrets
+
+As we could see, this yaml file uses two secrets `MYSQL_USER_PASSWORD` and `MYSQL_ROOT_PASSWORD`, both should be defined inside our `.secrets` folder:
+
+```
+echo "This is an example, please change" > .secrets/MYSQL_USER_PASSWORD
+echo "This is an example, please change" > .secrets/MYSQL_ROOT_PASSWORD
 ```
 
 ### Adding users
