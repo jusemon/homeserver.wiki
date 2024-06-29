@@ -121,3 +121,7 @@ The next commands should be run in the client machine:
   ```bash
   docker run hello-world
   ```
+- To make the changes permanent, you should restart your session here
+  ```bash
+  sudo reboot
+  ```
