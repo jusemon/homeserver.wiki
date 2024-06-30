@@ -80,7 +80,13 @@
   source ~/.bashrc
   ```
 ### Adding users
+- We can connect to mariadb now using:
+  ```bash
+  mariadb -p
+  # Your .secrets/MYSQL_ROOT_PASSWORD
   ```
+- Inside, we could run mariadb operations, an example to add an user should be as follows:
+  ```sql
   CREATE USER 'username'@'%' IDENTIFIED BY 'password'; 
 
   CREATE DATABASE dbname;
