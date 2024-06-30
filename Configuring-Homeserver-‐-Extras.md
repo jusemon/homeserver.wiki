@@ -65,7 +65,7 @@
   networks:
     default:
       external: true
-      name: avalancha
+      name: default-network
   ```
 ### Setting up secrets
 
