@@ -73,12 +73,17 @@
   echo "This is an example, please change" > .secrets/MYSQL_USER_PASSWORD
   echo "This is an example, please change" > .secrets/MYSQL_ROOT_PASSWORD
   ```
-- Stating db and add mariadb cli as an alias
+### Starting MariaDB
+- Let's start the containers:
   ```bash
   docker compose -f db.yml up -d
+  ```
+- Creating an alias for easier mariadb commands
+  ```bash
   echo "alias mariadb=\"docker exec -it db-mariadb-1 mariadb\"" >> ~/.bash_aliases
   source ~/.bashrc
   ```
+- We should now be able to enter our database using mariadb cli or with a frontend in the browser at http://HOSTNAME:8080
 ### Adding users
 - We can connect to mariadb now using:
   ```bash
