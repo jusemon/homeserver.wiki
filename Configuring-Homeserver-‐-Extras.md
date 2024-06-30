@@ -73,9 +73,11 @@
   echo "This is an example, please change" > .secrets/MYSQL_USER_PASSWORD
   echo "This is an example, please change" > .secrets/MYSQL_ROOT_PASSWORD
   ```
-- Stating db
+- Stating db and add mariadb cli as an alias
   ```bash
   docker compose -f db.yml up -d
+  echo "alias mariadb=\"docker exec -it db-mariadb-1 mariadb\"" >> ~/.bash_aliases
+  source ~/.bashrc
   ```
 ### Adding users
   ```
