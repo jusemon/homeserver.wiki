@@ -28,7 +28,7 @@
   echo "my super secret password" > .secrets/SECRET_1
   ```
 
-## MariaDB/MySQL User
+## MariaDB/MySQL Container
 
 ### Setting up yaml
 
@@ -36,7 +36,7 @@
 
   ```yaml
   name: db
-  
+
   secrets:
     MYSQL_ROOT_PASSWORD:
       file: .secrets/MYSQL_ROOT_PASSWORD
@@ -73,7 +73,9 @@
   echo "This is an example, please change" > .secrets/MYSQL_USER_PASSWORD
   echo "This is an example, please change" > .secrets/MYSQL_ROOT_PASSWORD
   ```
+
 ### Starting MariaDB
+
 - Let's start the containers:
   ```bash
   docker compose -f db.yml up -d
@@ -84,7 +86,9 @@
   source ~/.bashrc
   ```
 - We should now be able to enter our database using mariadb cli or with a frontend in the browser at http://HOSTNAME:8080
+
 ### Adding users
+
 - We can connect to mariadb now using:
   ```bash
   mariadb -p
@@ -93,10 +97,131 @@
 - Inside, we could run mariadb operations, an example to add an user should be as follows:
   ```sql
   CREATE USER 'username'@'%' IDENTIFIED BY 'password'; 
-
   CREATE DATABASE dbname;
-
-  GRANT ALL PRIVILEGES ON dbname.\* TO 'username'@'%';
+  GRANT ALL PRIVILEGES ON dbname.* TO 'username'@'%';
+  FLUSH PRIVILEGES;
   ```
 
+## Nginx Proxy Manager Container
 
+### Setting up yaml
+
+- Create `npm.yml` inside composes with the following content:
+  ```yaml
+  name: npm
+
+  secrets:
+    MYSQL_NPM_PASSWORD:
+      file: .secrets/MYSQL_NPM_PASSWORD
+
+  services:
+    app:
+      image: 'jc21/nginx-proxy-manager:latest'
+      restart: unless-stopped
+      ports:
+        - '80:80'
+        - '81:81'
+        - '443:443'
+        # Any port we would like to expose from other services, example 3306 for mariadb/mysql remote access
+      volumes:
+        - ./volumes/nginx-proxy-manager/data:/data
+        - ./volumes/nginx-proxy-manager/letsencrypt:/etc/letsencrypt
+      environment:
+        DB_MYSQL_HOST: "db-mariadb-1"
+        DB_MYSQL_PORT: 3306
+        DB_MYSQL_USER: "npm"
+        DB_MYSQL_PASSWORD__FILE: /run/secrets/MYSQL_NPM_PASSWORD
+        DB_MYSQL_NAME: "npm"
+      secrets:
+        - MYSQL_NPM_PASSWORD
+
+  networks:
+    default:
+      external: true
+      name: default-network
+  ```
+- As we could see, this yaml file uses the secret `MYSQL_NPM_PASSWORD`, it be defined inside our `.secrets` folder:
+  ```bash
+  echo "This is an example, please change" > .secrets/MYSQL_NPM_PASSWORD
+  ```
+
+### Database setup
+
+- Enter to mariadb and run the following, remember to replace the password with the one in `.secrets/MYSQL_NPM_PASSWORD`:
+```sql
+CREATE USER 'npm'@'%' IDENTIFIED BY 'password'; 
+CREATE DATABASE npm;
+GRANT ALL PRIVILEGES ON npm.* TO 'npm'@'%';
+FLUSH PRIVILEGES;
+```
+
+### Run it
+
+- Let's start the container:
+  ```bash
+  docker compose -f npm.yml up -d
+  ```
+
+### Next steps
+
+- The default admin, we can access through http://HOSTNAME:3001
+  ```
+  Email:    admin@example.com
+  Password: changeme
+  ```
+- From here, if you have a domain, you could use it with the public ip from the OCI VPS and use it in this app to expose your services/web apps to the world
+
+## Forgejo Container (git repository)
+
+### Setting up yaml
+
+- Create `forgejo.yml` inside composes with the following content:
+  ```yaml
+  name: forgejo
+
+  secrets:
+    MYSQL_FORGEJO_PASSWORD:
+      file: .secrets/MYSQL_FORGEJO_PASSWORD
+
+  services:
+    app:
+      image: codeberg.org/forgejo/forgejo:7
+      environment:
+        - USER_UID=1000
+        - USER_GID=1000
+        - FORGEJO__database__DB_TYPE=mysql
+        - FORGEJO__database__HOST=db-mariadb-1:3306
+        - FORGEJO__database__NAME=forgejo
+        - FORGEJO__database__USER=forgejo
+        - FORGEJO__database__PASSWD__FILE=/run/secrets/MYSQL_FORGEJO_PASSWORD
+      secrets:
+        - MYSQL_FORGEJO_PASSWORD
+      restart: always
+      volumes:
+        - ./volumes/forgejo:/data
+        - /etc/timezone:/etc/timezone:ro
+        - /etc/localtime:/etc/localtime:ro
+      ports:
+        - '3001:3000'
+        - '222:22'
+
+  networks:
+    default:
+      name: default-network
+      external: true
+  ```
+
+### Database setup
+
+- Enter to mariadb and run the following, remember to reemplace the password:
+```sql
+CREATE USER 'forgejo'@'%' IDENTIFIED BY 'password'; 
+CREATE DATABASE forgejo;
+GRANT ALL PRIVILEGES ON forgejo.* TO 'forgejo'@'%';
+FLUSH PRIVILEGES;
+```
+
+### Next steps
+- The app could be accesed at http://HOSTNAME:3001
+- Before procced with login users we should use https, so npm installation is advised
+- The first created user will be the admin
