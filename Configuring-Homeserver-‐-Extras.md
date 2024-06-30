@@ -67,15 +67,16 @@
       external: true
       name: default-network
   ```
-### Setting up secrets
-
 - As we could see, this yaml file uses two secrets `MYSQL_USER_PASSWORD` and `MYSQL_ROOT_PASSWORD`, both should be defined inside our `.secrets` folder:
 
-  ```
+  ```bash
   echo "This is an example, please change" > .secrets/MYSQL_USER_PASSWORD
   echo "This is an example, please change" > .secrets/MYSQL_ROOT_PASSWORD
   ```
-
+- Stating db
+  ```bash
+  docker compose -f db.yml up -d
+  ```
 ### Adding users
   ```
   CREATE USER 'username'@'%' IDENTIFIED BY 'password'; 
