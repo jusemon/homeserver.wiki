@@ -182,6 +182,8 @@ FLUSH PRIVILEGES;
   secrets:
     MYSQL_FORGEJO_PASSWORD:
       file: .secrets/MYSQL_FORGEJO_PASSWORD
+    MAILER_FORGEJO_PASSWORD:
+      file: .secrets/MAILER_FORGEJO_PASSWORD
 
   services:
     app:
@@ -189,13 +191,25 @@ FLUSH PRIVILEGES;
       environment:
         - USER_UID=1000
         - USER_GID=1000
+        - FORGEJO__server__DOMAIN=git.example.com
+        - FORGEJO__server__SSH_DOMAIN=git.example.com
+        - FORGEJO__server__SSH_PORT=22
+        - FORGEJO__server__SSH_LISTEN_PORT=2222
         - FORGEJO__database__DB_TYPE=mysql
         - FORGEJO__database__HOST=db-mariadb-1:3306
         - FORGEJO__database__NAME=forgejo
         - FORGEJO__database__USER=forgejo
         - FORGEJO__database__PASSWD__FILE=/run/secrets/MYSQL_FORGEJO_PASSWORD
+        - FORGEJO__mailer__ENABLED=true
+        - FORGEJO__mailer__FROM=forgejo@example.com
+        - FORGEJO__mailer__PROTOCOL=smtps
+        - FORGEJO__mailer__SMTP_ADDR=mail.example.com
+        - FORGEJO__mailer__SMTP_PORT=587
+        - FORGEJO__mailer__USER=forgejo@example.com
+        - FORGEJO__mailer__PASSWD__FILE=/run/secrets/MAILER_FORGEJO_PASSWORD
       secrets:
         - MYSQL_FORGEJO_PASSWORD
+        - MAILER_FORGEJO_PASSWORD
       restart: always
       volumes:
         - ./volumes/forgejo:/data
@@ -211,7 +225,18 @@ FLUSH PRIVILEGES;
       external: true
   ```
 
-### Database setup
+- This yaml file uses two secrets `MAILER_FORGEJO_PASSWORD` and `MAILER_FORGEJO_PASSWORD`, both should be defined inside our `.secrets` folder:
+  ```bash
+  echo "This is an example, please change" > .secrets/MYSQL_USER_PASSWORD
+  echo "This is an example, please change" > .secrets/MAILER_FORGEJO_PASSWORD
+  ```
+- Beware that `FORGEJO__database`, `FORGEJO__mailer` envs and corresponding secrets are optional for this service, we added them for a more complete setup.
+- Please fill `FORGEJO__mailer` envs with your corresponding email provider
+- You need to open the port 2222 to use ssh options running `./Oracle_Installer.sh` in your OCI instance
+- You also need to add a stream to port 2222 in npm
+- Additionaly, you need to add the custom ssh port to your clients .ssh/config (see [issue](https://stackoverflow.com/questions/5767850/git-on-custom-ssh-port))
+
+### Database setup (Optional, must do it if FORGEJO__database added)
 
 - Enter to mariadb and run the following, remember to reemplace the password:
 ```sql
