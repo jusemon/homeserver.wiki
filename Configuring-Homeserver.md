@@ -131,3 +131,18 @@ The next commands should be run in the client machine:
   [keyfile]
   unmanaged-devices=interface-name:veth*
   ```
+## Setting up gotop
+This is an useful top like dashboard for monitoring the system
+### Downloading and installing
+- Download with curl and unpack it with dpkg
+  ```bash
+  cd
+  curl -O -L https://github.com/xxxserxxx/gotop/releases/download/v4.2.0/gotop_v4.2.0_linux_amd64.deb
+  curl -O -L https://raw.githubusercontent.com/xxxserxxx/gotop/master/fonts/Lat15-VGA16-braille.psf
+  setfont Lat15-VGA16-braille.psf
+  sudo dpkg -i gotop_v4.2.0_linux_amd64.deb
+  ```
+- Run it
+  ```bash
+  dotop
+  ```
