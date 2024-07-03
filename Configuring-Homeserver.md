@@ -144,5 +144,5 @@ This is an useful top like dashboard for monitoring the system
   ```
 - Run it
   ```bash
-  dotop
+  gotop
   ```
