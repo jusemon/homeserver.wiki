@@ -239,14 +239,81 @@ FLUSH PRIVILEGES;
 ### Database setup (Optional, must do it if FORGEJO__database added)
 
 - Enter to mariadb and run the following, remember to reemplace the password:
-```sql
-CREATE USER 'forgejo'@'%' IDENTIFIED BY 'password'; 
-CREATE DATABASE forgejo;
-GRANT ALL PRIVILEGES ON forgejo.* TO 'forgejo'@'%';
-FLUSH PRIVILEGES;
-```
+  ```sql
+  CREATE USER 'forgejo'@'%' IDENTIFIED BY 'password'; 
+  CREATE DATABASE forgejo;
+  GRANT ALL PRIVILEGES ON forgejo.* TO 'forgejo'@'%';
+  FLUSH PRIVILEGES;
+  ```
+
+### Run it
+- Run the following commands:
+  ```bash
+  cd ~/composes
+  docker compose -f forgejo.yml up -d
+  ```
 
 ### Next steps
 - The app could be accesed at http://HOSTNAME:3001
 - Before procced with login users we should use https, so npm installation is advised
 - The first created user will be the admin
+
+## Nextcloud Container (google drive-like replacement)
+
+### Setting up yaml
+- Create `nextcloud.yml`
+  ```yml
+  name: nextcloud
+  services:
+    app:
+      image: nextcloud/all-in-one:latest
+      init: true
+      restart: always
+      container_name: nextcloud-aio-mastercontainer
+      volumes:
+        - nextcloud_aio_mastercontainer:/mnt/docker-aio-config
+        - /var/run/docker.sock:/var/run/docker.sock:ro
+      ports:
+        - 8081:8080
+      environment:
+        - APACHE_PORT=11000
+        - APACHE_IP_BINDING=0.0.0.0
+        - BORG_RETENTION_POLICY=--keep-within=3d --keep-weekly=2 --keep-monthly=3
+        - NEXTCLOUD_STARTUP_APPS=twofactor_totp tasks notes
+      networks:
+        - nextcloud-aio
+
+  volumes:
+    nextcloud_aio_mastercontainer:
+      name: nextcloud_aio_mastercontainer
+
+  networks:
+    nextcloud-aio:
+      name: nextcloud-aio
+  ```
+- Update `npm.yml` to include `nextcloud-aio` network:
+  ```yml
+  # Ommiting lines
+  services:
+    app:
+      # Ommiting lines
+      networks:
+        - default
+        - nextcloud-aio 
+
+  networks:
+    default:
+      external: true
+      name: default-network
+    nextcloud-aio:
+      external: true
+      name: nextcloud-aio
+  ```
+### Run it
+- Run the following commands:
+  ```bash
+  cd ~/composes
+  docker compose -f nextcloud.yml up -d
+  docker compose -f npm.yml up -d
+  ```
+- See the [docs](https://github.com/nextcloud/all-in-one/blob/main/reverse-proxy.md) for further integration with nginx proxy manager
